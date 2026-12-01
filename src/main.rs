@@ -1,4 +1,5 @@
 mod days;
+mod util;
 
 use std::{env, fs, process};
 

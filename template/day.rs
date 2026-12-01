@@ -1,3 +1,6 @@
+#[allow(unused_imports)]
+use crate::util::*;
+
 pub fn part1(_input: &str) -> String {
     todo!()
 }
