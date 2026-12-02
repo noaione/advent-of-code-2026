@@ -11,8 +11,8 @@ cargo run -- new 5
 generates:
 - `src/days/day05.rs`: stub for solution.
 - `inputs/day05.txt`: the input for the puzzle
-- `inputs/day05.example.txt`: the example input, copied from the puzzle description.
-- `inputs/day05.expected.txt`: the expected output for the example input, copied from the puzzle description.
+
+Put the puzzle's examples in the `examples!` block at the bottom of the day file.
 
 New days are registered automatically (see `build.rs`), so there's nothing else to edit.
 
@@ -21,7 +21,5 @@ New days are registered automatically (see `build.rs`), so there's nothing else 
 ```
 cargo run --release -- 5          # both parts, real input
 cargo run --release -- 5 2        # part 2 only
-cargo run --release -- 5 -e       # example input, checked against expected.txt
+cargo test day05                  # run that day's examples
 ```
-
-With `-e`, each part prints `OK`, or `MISMATCH (expected X)`, or only the answer if the expected line is blank.

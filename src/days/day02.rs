@@ -26,9 +26,8 @@ fn process(input: &str) -> usize {
 
 pub fn part1(input: &str) -> String {
     let clean = input.trim_end();
-    let pos = process(clean);
 
-    pos.to_string()
+    process(clean).to_string()
 }
 
 pub fn part2(input: &str) -> String {
@@ -40,4 +39,19 @@ pub fn part2(input: &str) -> String {
         .collect();
 
     process(&sorted).to_string()
+}
+
+examples! {
+    part1 {
+        "obbvb" => "16",
+        "roygbv" => "11",
+        "vbgyor" => "30",
+        "vvvvvv" => "35",
+    }
+    part2 {
+        "rybryb" => "32",
+        "vrvbvg" => "33",
+        "groovyyoyo" => "55",
+        "roygbvroygbvroygbv" => "103",
+    }
 }

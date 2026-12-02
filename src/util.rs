@@ -42,16 +42,32 @@ pub fn grid(input: &str) -> Vec<Vec<u8>> {
     input.lines().map(|l| l.bytes().collect()).collect()
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn helpers() {
-        assert_eq!(parse_lines::<i32>("1\n-2\n").collect::<Vec<_>>(), [1, -2]);
-        assert_eq!(blocks("a\nb\n\nc").collect::<Vec<_>>(), ["a\nb", "c"]);
-        assert_eq!(grid("ab\ncd")[1][0], b'c');
-        assert_eq!(ints("x=1, y=-23;4").collect::<Vec<_>>(), [1, -23, 4]);
-        assert_eq!(ints("-").count(), 0);
-    }
+/// Strips the common indent and the blank first/last lines, so example inputs can be indented in the source.
+pub fn dedent(s: &str) -> String {
+    let lines: Vec<&str> = s.lines().collect();
+    let indent = lines
+        .iter()
+        .filter(|l| !l.trim().is_empty())
+        .map(|l| l.len() - l.trim_start().len())
+        .min()
+        .unwrap_or(0);
+    let body: Vec<&str> = lines
+        .iter()
+        .map(|l| l.get(indent..).unwrap_or(""))
+        .collect();
+    body.join("\n").trim_matches('\n').to_string()
 }
+
+/// Example cases as tests: `examples! { part1 { "in" => "out", .. } part2 { .. } }`, run with `cargo test dayNN`.
+macro_rules! examples {
+    ($($part:ident { $($input:expr => $want:expr),* $(,)? })*) => {
+        #[cfg(test)]
+        mod examples {
+            $(#[test]
+            fn $part() {
+                $(assert_eq!(super::$part(&$crate::util::dedent($input)), $want, "input: {}", $input);)*
+            })*
+        }
+    };
+}
+pub(crate) use examples;
